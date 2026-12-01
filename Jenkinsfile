@@ -19,17 +19,18 @@ pipeline {
                 sh 'sleep 8'
             }
         }
-        stage('3. Pruebas de Seguridad OWASP ZAP') {
+     stage('3. Pruebas de Seguridad OWASP ZAP') {
             steps {
                 echo 'Ejecutando escaneo con OWASP ZAP...'
-                sh 'chmod 777 .'
+                sh 'docker rm -f zap-scanner || true'
                 sh '''
-                docker run --rm --network devsecops-net \
-                  -v $(pwd):/zap/wrk/:rw \
+                docker run --name zap-scanner --network devsecops-net \
                   ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
                   -t http://${APP_NAME}-test:5000 \
                   -r reporte_zap.html || true
                 '''
+                sh 'docker cp zap-scanner:/zap/wrk/reporte_zap.html ./reporte_zap.html || true'
+                sh 'docker rm -f zap-scanner || true'
             }
         }
         stage('4. Despliegue Produccion') {
