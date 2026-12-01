@@ -22,6 +22,7 @@ pipeline {
         stage('3. Pruebas de Seguridad OWASP ZAP') {
             steps {
                 echo 'Ejecutando escaneo con OWASP ZAP...'
+                sh 'chmod 777 .'
                 sh '''
                 docker run --rm --network devsecops-net \
                   -v $(pwd):/zap/wrk/:rw \
