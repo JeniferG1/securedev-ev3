@@ -29,7 +29,7 @@ pipeline {
                   -t http://${APP_NAME}-test:5000 \
                   -r reporte_zap.html || true
                 '''
-                sh 'docker cp zap-scanner:/zap/wrk/reporte_zap.html ./reporte_zap.html || true'
+                sh 'docker cp zap-scanner:/home/zap/reporte_zap.html ./reporte_zap.html || true'
                 sh 'docker rm -f zap-scanner || true'
             }
         }
